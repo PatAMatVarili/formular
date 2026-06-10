@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bezpečný formulář</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background:#4f46e5;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        min-height:100vh;
+    }
+
+    form{
+        background:#fff;
+        padding:30px;
+        border-radius:15px;
+        width:100%;
+        max-width:420px;
+        box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    label{
+        display:block;
+        margin-top:15px;
+        font-weight:bold;
+    }
+
+    input{
+        width:100%;
+        padding:12px;
+        margin-top:5px;
+        border:1px solid #ccc;
+        border-radius:10px;
+        outline:none;
+    }
+
+    input:focus{
+        border-color:#6366f1;
+    }
+
+    button{
+        margin-top:20px;
+        width:100%;
+        padding:12px;
+        background:#6366f1;
+        color:white;
+        border:none;
+        border-radius:10px;
+        cursor:pointer;
+    }
+
+    button:hover{
+        background:#4f46e5;
+    }
+</style>
+</head>
+
+<body>
+
+<form autocomplete="off">
+
+    <h2>Kontaktní formulář</h2>
+
+    <!-- JMÉNO: jen písmena a mezery -->
+    <label>Jméno *</label>
+    <input type="text"
+           name="jmeno"
+           required
+           minlength="2"
+           maxlength="50"
+           pattern="[A-Za-zÁ-ž\s]+"
+           placeholder="Jan Novák">
+
+    <!-- EMAIL: HTML email validace -->
+    <label>Email *</label>
+    <input type="email"
+           name="email"
+           required
+           maxlength="100"
+           placeholder="jan@email.com">
+
+    <!-- TELEFON: čísla, + a mezery -->
+    <label>Telefon</label>
+    <input type="tel"
+           name="telefon"
+           maxlength="15"
+           pattern="^\+?[0-9\s]{9,15}$"
+           placeholder="603 502 401">
+
+    <!-- VĚK: omezený rozsah -->
+    <label>Věk *</label>
+    <input type="number"
+           name="vek"
+           required
+           min="18"
+           max="99"
+           placeholder="18">
+
+    <button type="submit">Odeslat</button>
+
+</form>
+
+</body>
+</html>
